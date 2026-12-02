@@ -1,0 +1,35 @@
+{
+  "currency": "RON",
+  "catalogSnapshot": "day-1-fleet.json",
+  "retailDemo": {
+    "key": "demo-brasov-retail-01",
+    "personAccount": {
+      "key": "demo-maria-popescu",
+      "firstName": "Maria",
+      "lastName": "Popescu",
+      "recordType": "PersonAccount",
+      "personEmail": "maria@example.com"
+    },
+    "opportunity": {
+      "key": "demo-maria-retail-purchase",
+      "name": "Maria Popescu - Retail Purchase",
+      "account": "demo-maria-popescu",
+      "priceBook": "retail",
+      "stage": "Qualification",
+      "closeDate": "2026-12-16",
+      "amount": 9250,
+      "lines": [
+        {
+          "product": "EB-003",
+          "quantity": 1,
+          "unitPrice": 8900
+        },
+        {
+          "product": "SV-002",
+          "quantity": 1,
+          "unitPrice": 350
+        }
+      ]
+    }
+  }
+}

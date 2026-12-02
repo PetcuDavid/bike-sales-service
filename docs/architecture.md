@@ -2,7 +2,7 @@
 
 ## Sales and fulfillment
 
-The first Fleet slice is present in the shared org. A converted synthetic Lead links to a Business Account, primary Contact and Fleet Opportunity. The Opportunity and the first draft Quote each have two lines, with five City E-Bikes and five Annual Maintenance services totaling RON 41,500. A Quote PDF record exists. Quote synchronization and outreach remain upcoming work.
+The Fleet slice runs from a converted synthetic Lead to a Business Account, primary Contact, Opportunity and synced draft Quote totaling RON 41,500. A Quote PDF record exists. The Retail slice uses direct Person Account creation and a Retail Opportunity totaling RON 9,250. Quote revisions, outcomes and outreach, and Lead-driven Retail conversion remain upcoming work.
 
 Use the dedicated Lightning App and standard Salesforce sales records. Capture an inquiry as a Lead, qualify it, and convert it to the relevant customer records and Opportunity. Business Account plus Contact serves Fleet. Person Account serves Retail. Apply the appropriate price book before adding items. Activate standard prices before segment entries.
 

@@ -55,7 +55,7 @@
       "key": "standard",
       "name": "Standard Price Book",
       "standard": true,
-      "activeObserved": false,
+      "activeObserved": true,
       "entries": [
         {
           "product": "BK-001",
@@ -268,7 +268,7 @@
       "status": "Draft",
       "opportunity": "demo-brasov-fleet-purchase",
       "priceBook": "fleet",
-      "syncingObserved": false,
+      "syncingObserved": true,
       "pdfExistsObserved": true,
       "grandTotal": 41500,
       "lines": [

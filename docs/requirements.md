@@ -37,11 +37,18 @@ The original Endava presentation, Business Case 2 and the general requirements o
 
 | Requirement | Verified progress | Remaining acceptance |
 |---|---|---|
-| R1 | Converted Fleet Lead, Business Account, linked primary Contact and Opportunity. | Qualification criteria and field mappings, duplicate handling, and Retail conversion. |
-| R2 | Eight active products across Bikes, E-Bikes, Parts and Services. The three books each contain eight active entries. Fleet Opportunity uses the Fleet entries and expected prices. | Standard Price Book itself was inactive. Review its intended activation and verify a Retail Opportunity against Retail pricing. |
+| R1 | Converted Fleet Lead, Business Account, linked primary Contact and Opportunity. A synthetic Person Account with Email exists for Retail. | Qualification criteria and field mappings, duplicate handling, and Retail Lead conversion. |
+| R2 | Eight active products across Bikes, E-Bikes, Parts and Services. Three active books with eight active entries each. Both Opportunities use their respective book and expected prices. | Retest segment pricing with the final conversion paths. |
 | R3 | Draft Quote with matching lines and a generated PDF record. | Verify the Romanian quote template and outbound communication. |
-| R4 | Draft Quote and Opportunity are unsynchronized. | Verify native sync, retained revisions and accepted, declined and revised decisions. |
+| R4 | Native sync links the draft Fleet Quote to its Opportunity. | Retained revisions and accepted, declined and revised decisions. |
 | R5–R8 | Orders are available. | Handoff, serialization, Case management and service automation remain implementation work. |
 | R9 | Romanian org locale, Bucharest time zone and the Day 1 quote displayed in RON. The org language is English. | Verify Romanian customer-facing templates and appropriate user-facing settings. |
 
-The dedicated Lightning App and active Person Account record type are available. Retail conversion, permission tests and inventory LWC remain unverified. See the [baseline](org-baseline.md) and [Fleet seed snapshot](../data/seed/day-1-fleet.json).
+| Cross-cutting area | Verified progress | Remaining acceptance |
+|---|---|---|
+| Data and record management | Standard object relationships support Fleet conversion and Retail Person Account sales. Both Account record types are active. | Finalize business fields and requiredness, record types by process, and duplicate rules. |
+| Layouts and Lightning pages | Dedicated app and Person Account Layout with Email. Effective layout verified for the connected administrator. | Verify relevant users and pages, related lists, and visual rendering. |
+| Permissions | Business Account is the connected administrator’s default. | Verify intended roles, sharing and business-user permissions. |
+| Customer communication and inventory UI | The Fleet quote has a generated PDF record. | Verify bidirectional communication, mock inventory responses, and their structured LWC display. |
+
+See the [Day 1 checkpoint](checkpoints/2026-12-02.md) for scenario links and remaining verification.

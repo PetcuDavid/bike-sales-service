@@ -22,6 +22,10 @@ The active Default Business Hours record uses Europe/Bucharest with 09:00–18:0
 
 Both Account record types are active. Business Account is the default for the connected administrator and the type used by the Fleet demo. Quote, Order and Order Product are available through the API. The org uses single currency. Its currency symbol is RON and the UI API formats the quote total as `41.500,00 RON`. Actual email delivery, routing, sharing impact and pre-installed automation dependencies still require their relevant checks. Reported audit-time usage, package and Flow inventory remain baseline observations.
 
+The final audit confirmed the active standard book via `IsStandard`. Fleet and Retail are active, and the separate custom book named Standard is inactive and empty. These flags are business record data. The [seed snapshots](../data/seed/README.md) include only the three project books.
+
+The UI API returned the retrieved Person Account Layout with `PersonEmail` for the connected administrator. Layout assignments for other profiles and record page activation are outside this selective retrieval. The developer reported that Lightning App Builder uses standard Record Detail and previews the intended layout. Visual verification with the intended presenter and Retail business users remains open.
+
 | Check | Evidence to record without credentials or personal data |
 |---|---|
 | Access and edition | Each developer can sign in to the same org with their own administrator account. Confirm edition and available license counts in Company Information. |

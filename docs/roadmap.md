@@ -20,9 +20,9 @@ INT-05 can be evaluated when mentors supply the endpoint details. Keep work on t
 
 ## December 2 implementation checklist
 
-The first Fleet purchase is already in Salesforce. It includes a linked converted Lead, Business Account, primary Contact and priced Opportunity. The draft Quote PDF is available as the stretch item. Before the demonstration, open the dedicated app and rehearse the path as the intended presenter. Verify navigation, the conversion evidence, the Fleet prices, and the PDF preview. Record the rehearsal on [DEMO-01](https://github.com/PetcuDavid/bike-sales-service/issues/35).
+The Fleet purchase, synced draft Quote and generated PDF are in Salesforce. The Retail Person Account and priced Opportunity are also ready for rehearsal. Follow the [Day 1 checkpoint](checkpoints/2026-12-02.md) for the four-minute demo and Day 2 execution order.
 
-Next, review the inactive Standard Price Book, test a Retail Opportunity against Retail pricing when ready, and finalize qualification fields and sales stages. Start native quote sync and revision testing after the Fleet rehearsal. The checklist below is the original Day 1 sequence and includes the work verified above.
+After the demo, start with the business data model, qualification, conversion and stage mapping. Keep quote revisions behind that work if time is limited. The checklist below records the original Day 1 sequence.
 
 The private [Development Project](https://github.com/users/PetcuDavid/projects/3) has Development Board, Roadmap and All Tasks views. All Tasks shows Status, Priority, Area, Target Date and Assignees. View layout and table fields were set through the API. In the GitHub UI, confirm Development Board uses Status under View → Column field, and set Roadmap → Date fields → Target date to Target Date if it is unset.
 

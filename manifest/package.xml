@@ -9,6 +9,10 @@
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>PersonAccount-Person Account Layout</members>
+        <name>Layout</name>
+    </types>
+    <types>
         <members>Account.Business_Account</members>
         <members>PersonAccount.PersonAccount</members>
         <name>RecordType</name>
