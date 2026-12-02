@@ -1,0 +1,7 @@
+**/.gitignore
+**/.gitkeep
+**/jsconfig.json
+**/.eslintrc*
+**/__tests__/**
+**/.DS_Store
+**/Thumbs.db

@@ -1,0 +1,30 @@
+# Private reference materials and local bootstrap tools
+*.pdf
+*.pptx
+*.ppt
+/.bootstrap-local/
+
+# Salesforce CLI state and credentials
+.sf/
+.sfdx/
+.localdevserver/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+*sfdx-auth-url*
+*auth-url*.txt
+*auth-url*.json
+authFile.json
+
+# Dependencies, output and local editor state
+node_modules/
+coverage/
+*.log
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
