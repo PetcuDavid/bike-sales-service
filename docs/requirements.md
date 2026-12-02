@@ -32,3 +32,16 @@ The original Endava presentation, Business Case 2 and the general requirements o
 - The proposal uses configuration-specific compatibility to select substitutes. Basic compatibility intake and triage remain required by R7. Automated matching with Bike Configuration, Part Compatibility and Case Part is optional.
 - Quote approvals apply where justified by the original brief. A business approval rule is still open. External stock, shipping and invoicing remain external throughout.
 - The external endpoint is a conditional dependency for INT-05. Its scope and acceptance criteria depend on mentor-provided details.
+
+## December 2 verification
+
+| Requirement | Verified progress | Remaining acceptance |
+|---|---|---|
+| R1 | Converted Fleet Lead, Business Account, linked primary Contact and Opportunity. | Qualification criteria and field mappings, duplicate handling, and Retail conversion. |
+| R2 | Eight active products across Bikes, E-Bikes, Parts and Services. The three books each contain eight active entries. Fleet Opportunity uses the Fleet entries and expected prices. | Standard Price Book itself was inactive. Review its intended activation and verify a Retail Opportunity against Retail pricing. |
+| R3 | Draft Quote with matching lines and a generated PDF record. | Verify the Romanian quote template and outbound communication. |
+| R4 | Draft Quote and Opportunity are unsynchronized. | Verify native sync, retained revisions and accepted, declined and revised decisions. |
+| R5–R8 | Orders are available. | Handoff, serialization, Case management and service automation remain implementation work. |
+| R9 | Romanian org locale, Bucharest time zone and the Day 1 quote displayed in RON. The org language is English. | Verify Romanian customer-facing templates and appropriate user-facing settings. |
+
+The dedicated Lightning App and active Person Account record type are available. Retail conversion, permission tests and inventory LWC remain unverified. See the [baseline](org-baseline.md) and [Fleet seed snapshot](../data/seed/day-1-fleet.json).

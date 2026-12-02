@@ -18,6 +18,7 @@ See the [December 2 implementation checklist](docs/roadmap.md#december-2-impleme
 ## Project references
 
 - [Requirements and issue traceability](docs/requirements.md)
+- [Development Project](https://github.com/users/PetcuDavid/projects/3)
 - [Architecture](docs/architecture.md), [data model](docs/data-model.md), and [open decisions](docs/decisions.md)
 - [Roadmap](docs/roadmap.md) and [test plan](docs/test-plan.md)
 - [Seed data](data/seed/README.md), [inventory fixtures](data/mock/README.md), and [retrieval manifest](manifest/README.md)

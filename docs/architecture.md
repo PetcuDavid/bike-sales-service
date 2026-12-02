@@ -2,6 +2,8 @@
 
 ## Sales and fulfillment
 
+The first Fleet slice is present in the shared org. A converted synthetic Lead links to a Business Account, primary Contact and Fleet Opportunity. The Opportunity and the first draft Quote each have two lines, with five City E-Bikes and five Annual Maintenance services totaling RON 41,500. A Quote PDF record exists. Quote synchronization and outreach remain upcoming work.
+
 Use the dedicated Lightning App and standard Salesforce sales records. Capture an inquiry as a Lead, qualify it, and convert it to the relevant customer records and Opportunity. Business Account plus Contact serves Fleet. Person Account serves Retail. Apply the appropriate price book before adding items. Activate standard prices before segment entries.
 
 Capture customer decisions on Quotes and reflect them in Opportunity stages. Use standard synchronization for one active Quote at a time. Stop sync when retiring a version, preserve its lines, and sync the next version. Verify that edits to the Opportunity affect only the active version. Use explicit quote acceptance as the handoff trigger.

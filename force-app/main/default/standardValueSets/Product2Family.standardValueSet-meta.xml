@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StandardValueSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <sorted>false</sorted>
+    <standardValue>
+        <fullName>Bikes</fullName>
+        <default>false</default>
+        <label>Bikes</label>
+    </standardValue>
+    <standardValue>
+        <fullName>E-Bikes</fullName>
+        <default>false</default>
+        <label>E-Bikes</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Parts</fullName>
+        <default>false</default>
+        <label>Parts</label>
+    </standardValue>
+    <standardValue>
+        <fullName>Services</fullName>
+        <default>false</default>
+        <label>Services</label>
+    </standardValue>
+</StandardValueSet>

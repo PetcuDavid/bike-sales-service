@@ -1,0 +1,288 @@
+{
+  "currency": "RON",
+  "products": [
+    {
+      "code": "BK-001",
+      "name": "City Bike",
+      "family": "Bikes",
+      "active": true
+    },
+    {
+      "code": "BK-002",
+      "name": "Mountain Bike",
+      "family": "Bikes",
+      "active": true
+    },
+    {
+      "code": "EB-003",
+      "name": "City E-Bike",
+      "family": "E-Bikes",
+      "active": true
+    },
+    {
+      "code": "PT-001",
+      "name": "E-Bike Display A",
+      "family": "Parts",
+      "active": true
+    },
+    {
+      "code": "PT-002",
+      "name": "E-Bike Display B",
+      "family": "Parts",
+      "active": true
+    },
+    {
+      "code": "PT-003",
+      "name": "E-Bike Display A2",
+      "family": "Parts",
+      "active": true
+    },
+    {
+      "code": "SV-001",
+      "name": "Bike Diagnostics",
+      "family": "Services",
+      "active": true
+    },
+    {
+      "code": "SV-002",
+      "name": "Annual Maintenance",
+      "family": "Services",
+      "active": true
+    }
+  ],
+  "priceBooks": [
+    {
+      "key": "standard",
+      "name": "Standard Price Book",
+      "standard": true,
+      "activeObserved": false,
+      "entries": [
+        {
+          "product": "BK-001",
+          "unitPrice": 1800,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "BK-002",
+          "unitPrice": 3200,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "EB-003",
+          "unitPrice": 8900,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-001",
+          "unitPrice": 450,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-002",
+          "unitPrice": 480,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-003",
+          "unitPrice": 500,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-001",
+          "unitPrice": 150,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-002",
+          "unitPrice": 350,
+          "active": true,
+          "useStandardPrice": false
+        }
+      ]
+    },
+    {
+      "key": "fleet",
+      "name": "Fleet",
+      "standard": false,
+      "activeObserved": true,
+      "entries": [
+        {
+          "product": "BK-001",
+          "unitPrice": 1600,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "BK-002",
+          "unitPrice": 2850,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "EB-003",
+          "unitPrice": 8000,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-001",
+          "unitPrice": 400,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-002",
+          "unitPrice": 430,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-003",
+          "unitPrice": 450,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-001",
+          "unitPrice": 120,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-002",
+          "unitPrice": 300,
+          "active": true,
+          "useStandardPrice": false
+        }
+      ]
+    },
+    {
+      "key": "retail",
+      "name": "Retail",
+      "standard": false,
+      "activeObserved": true,
+      "entries": [
+        {
+          "product": "BK-001",
+          "unitPrice": 1800,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "BK-002",
+          "unitPrice": 3200,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "EB-003",
+          "unitPrice": 8900,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-001",
+          "unitPrice": 450,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-002",
+          "unitPrice": 480,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "PT-003",
+          "unitPrice": 500,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-001",
+          "unitPrice": 150,
+          "active": true,
+          "useStandardPrice": false
+        },
+        {
+          "product": "SV-002",
+          "unitPrice": 350,
+          "active": true,
+          "useStandardPrice": false
+        }
+      ]
+    }
+  ],
+  "fleetDemo": {
+    "key": "demo-brasov-fleet-01",
+    "account": {
+      "key": "demo-brasov-rental",
+      "name": "Brasov Bike Rental SRL",
+      "recordType": "Business_Account"
+    },
+    "contact": {
+      "key": "demo-brasov-buyer",
+      "account": "demo-brasov-rental",
+      "firstName": "Demo",
+      "lastName": "Buyer",
+      "email": "fleet-buyer@example.com"
+    },
+    "lead": {
+      "key": "demo-brasov-inquiry",
+      "company": "Brasov Bike Rental SRL",
+      "lastName": "Buyer",
+      "email": "fleet-buyer@example.com",
+      "observedConvertedStatus": "Closed - Converted"
+    },
+    "opportunity": {
+      "key": "demo-brasov-fleet-purchase",
+      "name": "Brasov Bike Rental - Fleet Purchase",
+      "account": "demo-brasov-rental",
+      "primaryContact": "demo-brasov-buyer",
+      "priceBook": "fleet",
+      "stage": "Qualification",
+      "closeDate": "2026-12-16",
+      "lines": [
+        {
+          "product": "EB-003",
+          "quantity": 5,
+          "unitPrice": 8000
+        },
+        {
+          "product": "SV-002",
+          "quantity": 5,
+          "unitPrice": 300
+        }
+      ]
+    },
+    "quote": {
+      "key": "demo-brasov-fleet-quote-v1",
+      "name": "Brasov Bike Rental - Fleet Quote V1",
+      "status": "Draft",
+      "opportunity": "demo-brasov-fleet-purchase",
+      "priceBook": "fleet",
+      "syncingObserved": false,
+      "pdfExistsObserved": true,
+      "grandTotal": 41500,
+      "lines": [
+        {
+          "product": "EB-003",
+          "quantity": 5,
+          "unitPrice": 8000
+        },
+        {
+          "product": "SV-002",
+          "quantity": 5,
+          "unitPrice": 300
+        }
+      ]
+    }
+  }
+}

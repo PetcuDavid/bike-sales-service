@@ -1,6 +1,26 @@
 # Shared org baseline
 
-The project brief reports a shared Salesforce Developer Edition org, four Salesforce licenses, separate administrator accounts for both developers, and existing integration/system users. The EPIC OrgFarm administrator is referenced by existing automation. Preserve that user and its dependencies. The brief is the current evidence for the org baseline. Record the results of the following read-only checks when each developer signs in.
+The team shares a Salesforce Developer Edition org. Preserve pre-existing users, packages and automation, including EPIC OrgFarm and its dependencies.
+
+## Developer-reported baseline on December 2
+
+| Area | Reported observation |
+|---|---|
+| Access | Four Salesforce licenses, two development administrator accounts and active EPIC OrgFarm. |
+| Storage | 5 MB data and 20 MB file limits. At baseline the org used 68 KB of data storage and zero file storage. |
+| Installed components | Developer Edition package v0.9 (`devedapp`). The baseline showed 110 Flow definitions, with managed-installed examples, and no visible Apex triggers. |
+| Sharing | Account internal OWD Public Read/Write and Contact Controlled by Parent. |
+| Email | Deliverability All email. Email-to-Case availability was observed. Activation and routing still need evidence. |
+| Account setup | Person Accounts enabled. Business Account was the default record type in the inspected admin profile. |
+| Business hours | Europe/Bucharest, Monday–Friday 09:00–18:00. The UI failed to save weekend closure. |
+
+## Read-only checks
+
+The `bike-dev` alias resolved to the shared Developer Edition domain. The org reports four Salesforce licenses with three in use, three active System Administrator users, and storage limits of 5 MB data and 20 MB file. Locale is `ro_RO`, org language is `en_US`, and the default time zone is `Europe/Bucharest`. Org settings and user defaults are documented here because the available settings metadata groups shared configuration together and profile defaults would require retrieving shared profiles.
+
+The active Default Business Hours record uses Europe/Bucharest with 09:00–18:00 Monday through Friday. Both start and end fields for Saturday and Sunday are null, confirming both days are closed. The stored schedule already matches the requested configuration.
+
+Both Account record types are active. Business Account is the default for the connected administrator and the type used by the Fleet demo. Quote, Order and Order Product are available through the API. The org uses single currency. Its currency symbol is RON and the UI API formats the quote total as `41.500,00 RON`. Actual email delivery, routing, sharing impact and pre-installed automation dependencies still require their relevant checks. Reported audit-time usage, package and Flow inventory remain baseline observations.
 
 | Check | Evidence to record without credentials or personal data |
 |---|---|

@@ -20,6 +20,12 @@ INT-05 can be evaluated when mentors supply the endpoint details. Keep work on t
 
 ## December 2 implementation checklist
 
+The first Fleet purchase is already in Salesforce. It includes a linked converted Lead, Business Account, primary Contact and priced Opportunity. The draft Quote PDF is available as the stretch item. Before the demonstration, open the dedicated app and rehearse the path as the intended presenter. Verify navigation, the conversion evidence, the Fleet prices, and the PDF preview. Record the rehearsal on [DEMO-01](https://github.com/PetcuDavid/bike-sales-service/issues/35).
+
+Next, review the inactive Standard Price Book, test a Retail Opportunity against Retail pricing when ready, and finalize qualification fields and sales stages. Start native quote sync and revision testing after the Fleet rehearsal. The checklist below is the original Day 1 sequence and includes the work verified above.
+
+The private [Development Project](https://github.com/users/PetcuDavid/projects/3) has Development Board, Roadmap and All Tasks views. All Tasks shows Status, Priority, Area, Target Date and Assignees. View layout and table fields were set through the API. In the GitHub UI, confirm Development Board uses Status under View → Column field, and set Roadmap → Date fields → Target date to Target Date if it is unset.
+
 1. **ENV-01 → ENV-02.** Both developers verify their own administrator access. Follow the [read-only org baseline](org-baseline.md) and agree on any project-specific changes. Keep pre-existing users, packages and automation dependencies intact.
 2. **ENV-03 and ENV-05.** Check existing settings first, then configure project-appropriate RON and localization and confirm Quotes and Orders availability where safe. **ENV-04** can proceed in parallel through readiness checks. Person Account enablement follows an explicit org decision and can proceed independently from the Fleet demo.
 3. **APP-01 and CAT-01.** Create the dedicated app and a small active catalog covering bike, e-bike, part and service. Check Standard Price Book entries and RON. Create and activate the Fleet Price Book and its entries as the first slice of **CAT-02**.
