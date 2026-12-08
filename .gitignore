@@ -19,6 +19,7 @@
 *auth-url*.txt
 *auth-url*.json
 authFile.json
+/website/config.local.js
 
 # Dependencies, output and local editor state
 node_modules/

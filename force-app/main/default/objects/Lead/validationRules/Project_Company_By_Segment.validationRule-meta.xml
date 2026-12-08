@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Company_By_Segment</fullName>
+    <active>true</active>
+    <errorConditionFormula>OR(
+    AND(
+        ISPICKVAL(Customer_Segment__c, "Fleet"),
+        ISBLANK(Company)
+    ),
+    AND(
+        ISPICKVAL(Customer_Segment__c, "Retail"),
+        NOT(ISBLANK(Company))
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Company</errorDisplayField>
+    <errorMessage>Company is required for Fleet customers and must be empty for Retail customers.</errorMessage>
+</ValidationRule>

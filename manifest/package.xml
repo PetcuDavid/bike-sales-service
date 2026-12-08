@@ -5,6 +5,10 @@
         <name>CustomApplication</name>
     </types>
     <types>
+        <members>Lead.Customer_Segment__c</members>
+        <name>CustomField</name>
+    </types>
+    <types>
         <members>Bike_Sales_Service_UtilityBar</members>
         <name>FlexiPage</name>
     </types>
@@ -20,6 +24,10 @@
     <types>
         <members>Product2Family</members>
         <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Lead.Project_Company_By_Segment</members>
+        <name>ValidationRule</name>
     </types>
     <version>65.0</version>
 </Package>

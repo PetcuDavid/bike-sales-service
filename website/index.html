@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formular de solicitare</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="config.local.js" defer></script>
+  <script src="form.js" defer></script>
+</head>
+<body>
+  <main>
+    <form method="post" aria-label="Formular de solicitare">
+      <input type="hidden" name="oid" id="org-id">
+      <input type="hidden" name="retURL" id="return-url">
+      <input type="hidden" name="lead_source" value="Web">
+
+      <label for="segment">Tip de client</label>
+      <select id="segment" required>
+        <option value="">Alegeți tipul de client</option>
+        <option value="Fleet">Fleet (companie)</option>
+        <option value="Retail">Retail (persoană fizică)</option>
+      </select>
+
+      <label for="first-name">Prenume</label>
+      <input id="first-name" name="first_name" autocomplete="given-name" maxlength="40" required>
+
+      <label for="last-name">Nume de familie</label>
+      <input id="last-name" name="last_name" autocomplete="family-name" maxlength="80" required>
+
+      <label for="email">E-mail</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="80" required>
+
+      <label for="phone">Telefon (opțional)</label>
+      <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+
+      <div id="company-field" hidden>
+        <label for="company">Companie</label>
+        <input id="company" name="company" autocomplete="organization" maxlength="255" disabled>
+      </div>
+
+      <label for="city">Oraș (opțional)</label>
+      <input id="city" name="city" autocomplete="address-level2" maxlength="40">
+
+      <label for="description">Descrierea solicitării</label>
+      <textarea id="description" name="description" rows="4" maxlength="32000" required></textarea>
+
+      <button type="submit" disabled>Trimite solicitarea</button>
+      <p id="form-error" role="alert" hidden>Formularul nu este configurat pentru trimitere.</p>
+      <noscript>Activați JavaScript pentru a folosi formularul.</noscript>
+    </form>
+  </main>
+</body>
+</html>
