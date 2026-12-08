@@ -10,6 +10,9 @@
         <members>Quote.Previous_Quote__c</members>
         <members>Quote.Superseded__c</members>
         <members>Quote.Version_Number__c</members>
+        <members>Order.Source_Opportunity__c</members>
+        <members>Order.Source_Quote_Key__c</members>
+        <members>Order.Source_Quote__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -17,14 +20,20 @@
         <name>FlexiPage</name>
     </types>
     <types>
+        <members>Bike_Sales_Accepted_Quote_To_Order</members>
+        <name>Flow</name>
+    </types>
+    <types>
         <members>PersonAccount-Person Account Layout</members>
         <members>Lead-Lead Layout</members>
         <members>Quote-Quote Layout</members>
+        <members>Order-Order Layout</members>
         <name>Layout</name>
     </types>
     <types>
         <members>Bike_Sales_Lead_Qualification</members>
         <members>Bike_Sales_Quote_Versioning</members>
+        <members>Bike_Sales_Order_Handoff</members>
         <name>PermissionSet</name>
     </types>
     <types>
