@@ -375,7 +375,7 @@
                 <leftValueReference>Find_Created_Order.TotalAmount</leftValueReference>
                 <operator>EqualTo</operator>
                 <rightValue>
-                    <elementReference>$Record.GrandTotal</elementReference>
+                    <elementReference>Find_Current_Quote.GrandTotal</elementReference>
                 </rightValue>
             </conditions>
             <connector>
@@ -410,7 +410,7 @@
     <formulas>
         <name>Totals_Match</name>
         <dataType>Boolean</dataType>
-        <expression>AND(NOT(ISBLANK({!$Record.GrandTotal})), ROUND({!Line_Total}, 2) = {!$Record.GrandTotal})</expression>
+        <expression>AND(NOT(ISBLANK({!Find_Current_Quote.GrandTotal})), ROUND({!Line_Total}, 2) = {!Find_Current_Quote.GrandTotal})</expression>
     </formulas>
     <interviewLabel>Bike Sales Accepted Quote to Order {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Bike Sales Accepted Quote to Order</label>
@@ -492,6 +492,27 @@
         </connector>
         <inputReference>Order_Products</inputReference>
     </recordCreates>
+    <recordLookups>
+        <name>Find_Current_Quote</name>
+        <label>Read the accepted Quote total</label>
+        <locationX>176</locationX>
+        <locationY>140</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Quote</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Quote</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
     <recordLookups>
         <name>Find_Opportunity</name>
         <label>Find linked Opportunity</label>
@@ -629,7 +650,7 @@
         <locationX>176</locationX>
         <locationY>48</locationY>
         <connector>
-            <targetReference>Check_Quote</targetReference>
+            <targetReference>Find_Current_Quote</targetReference>
         </connector>
         <filterFormula>AND(
     ISCHANGED({!$Record.Status}),
