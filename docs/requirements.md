@@ -4,7 +4,7 @@ The original Endava presentation, Business Case 2 and the general requirements o
 
 | Requirement | Planned implementation and evidence | Issues |
 |---|---|---|
-| R1 Capture and qualify customer inquiries | Lead qualification fields and sales stages. Qualify and convert Fleet and Retail leads into the appropriate customer records and an Opportunity. | SAL-01, SAL-02, B2C-01, B2C-02 |
+| R1 Capture and qualify customer inquiries | The website form creates a Lead. A Sales Rep reviews relevant email, qualifies manually and converts Fleet and Retail leads into the appropriate customer records and an Opportunity. | SAL-01, SAL-02, B2C-01, B2C-02 |
 | R2 Maintain catalog and pricing | Verify Products, Price Books, Price Book Entries and Opportunity Products. Show correct Fleet and Retail prices for shared catalog codes. | CAT-01, CAT-02, SAL-02, B2C-02 |
 | R3 Create and send customer quotes | Build a Quote with line items and evidence of the Romanian outbound quote communication. | QUO-01, QUO-03, SRV-04 |
 | R4 Track quote outcomes | Demonstrate accepted, declined and revised decisions, Opportunity stages, native quote sync and retained revisions. | QUO-02, QUO-03, ORD-02 |
