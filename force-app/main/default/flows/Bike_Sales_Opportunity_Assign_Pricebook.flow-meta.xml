@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <assignments>
+        <name>Set_Price_Book</name>
+        <label>Set the Opportunity price book</label>
+        <locationX>176</locationX>
+        <locationY>528</locationY>
+        <assignmentItems>
+            <assignToReference>$Record.Pricebook2Id</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Find_Active_Price_Book.Id</elementReference>
+            </value>
+        </assignmentItems>
+    </assignments>
+    <decisions>
+        <name>Check_Project_Account</name>
+        <label>Check Account segment and type</label>
+        <locationX>176</locationX>
+        <locationY>208</locationY>
+        <defaultConnectorLabel>Outside scope or inconsistent segment</defaultConnectorLabel>
+        <rules>
+            <name>Project_Account</name>
+            <conditionLogic>(1 AND 2) OR (3 AND 4)</conditionLogic>
+            <conditions>
+                <leftValueReference>Find_Account.Customer_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Fleet</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Find_Account.IsPersonAccount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Find_Account.Customer_Segment__c</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>Retail</stringValue>
+                </rightValue>
+            </conditions>
+            <conditions>
+                <leftValueReference>Find_Account.IsPersonAccount</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Find_Active_Price_Book</targetReference>
+            </connector>
+            <label>Fleet Business Account or Retail Person Account</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <name>Check_Price_Book</name>
+        <label>Check for an active project price book</label>
+        <locationX>176</locationX>
+        <locationY>448</locationY>
+        <defaultConnectorLabel>No active price book</defaultConnectorLabel>
+        <rules>
+            <name>Price_Book_Found</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Find_Active_Price_Book.Id</leftValueReference>
+                <operator>IsNull</operator>
+                <rightValue>
+                    <booleanValue>false</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Set_Price_Book</targetReference>
+            </connector>
+            <label>Active price book found</label>
+        </rules>
+    </decisions>
+    <description>Set a missing price book on a new Opportunity for an explicitly marked Fleet Business or Retail Person Account.</description>
+    <environments>Default</environments>
+    <formulas>
+        <name>Price_Book_Name</name>
+        <dataType>String</dataType>
+        <expression>IF({!Find_Account.IsPersonAccount}, "Retail", "Fleet")</expression>
+    </formulas>
+    <interviewLabel>Bike Sales Opportunity Assign Price Book {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Bike Sales Opportunity Assign Price Book</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Find_Account</name>
+        <label>Find the Opportunity Account</label>
+        <locationX>176</locationX>
+        <locationY>128</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Project_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.AccountId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Account</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Find_Active_Price_Book</name>
+        <label>Find the active dedicated price book</label>
+        <locationX>176</locationX>
+        <locationY>328</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Price_Book</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Name</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>Price_Book_Name</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>IsActive</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>IsStandard</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pricebook2</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <connector>
+            <targetReference>Find_Account</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Pricebook2Id</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </filters>
+        <filters>
+            <field>AccountId</field>
+            <operator>IsNull</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Opportunity</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordBeforeSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

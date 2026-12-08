@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Price_Book_Segment_Mismatch</fullName>
+    <active>true</active>
+    <description>Reports a project customer segment that conflicts with the Account type during automatic price book selection.</description>
+    <errorConditionFormula>AND(
+    ISNEW(),
+    ISBLANK(Pricebook2Id),
+    NOT(ISBLANK(AccountId)),
+    OR(
+        AND(Account.IsPersonAccount, ISPICKVAL(Account.Customer_Segment__c, "Fleet")),
+        AND(NOT(Account.IsPersonAccount), ISPICKVAL(Account.Customer_Segment__c, "Retail"))
+    )
+)</errorConditionFormula>
+    <errorMessage>Customer Segment must be Fleet for a Business Account or Retail for a Person Account before a price book can be assigned.</errorMessage>
+</ValidationRule>

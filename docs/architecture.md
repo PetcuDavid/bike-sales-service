@@ -4,6 +4,8 @@
 
 The initial Fleet demo runs from a converted synthetic Lead to a Business Account, primary Contact, Opportunity and synced draft Quote totaling RON 41,500. A Quote PDF record exists. The initial Retail demo uses a Person Account and a Retail Opportunity totaling RON 9,250. Later Lead conversion evidence is recorded in the [December 8 checkpoint](checkpoints/2026-12-08.md).
 
+`Bike_Sales_Opportunity_Assign_Pricebook` fills a blank Price Book when a new Opportunity has an Account marked Fleet (Business Account) or Retail (Person Account). It resolves the matching active, nonstandard Price Book by name. When no active match exists, the Price Book stays blank. `Opportunity.Project_Price_Book_Segment_Mismatch` reports a conflicting segment and Account type when a new Opportunity needs automatic pricing. Existing Opportunities and explicit Price Book selections are outside the assignment criteria.
+
 Use the dedicated Lightning App and standard Salesforce sales records. Capture an inquiry as a Lead, qualify it, and convert it to the relevant customer records and Opportunity. Business Account plus Contact serves Fleet. Person Account serves Retail. Apply the appropriate price book before adding items. Activate standard prices before segment entries.
 
 Capture customer decisions on Quotes and reflect them in Opportunity stages. Use standard synchronization for one active Quote at a time. Stop sync when retiring a version, preserve its lines, and sync the next version. Verify that edits to the Opportunity affect only the active version. Use explicit quote acceptance as the handoff trigger.
