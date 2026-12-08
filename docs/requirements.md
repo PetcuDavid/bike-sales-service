@@ -35,6 +35,8 @@ The original Endava presentation, Business Case 2 and the general requirements o
 
 ## December 2 verification
 
+For December 8 R1 and R2 evidence, see the [December 8 checkpoint](checkpoints/2026-12-08.md). David manually verified website intake, queue routing, qualification, native conversion and segment pricing for both Fleet and Retail. Dedicated Sales Rep access and duplicate management remain open.
+
 | Requirement | Verified progress | Remaining acceptance |
 |---|---|---|
 | R1 | Converted Fleet Lead, Business Account, linked primary Contact and Opportunity. A synthetic Person Account with Email exists for Retail. | Qualification criteria and field mappings, duplicate handling, and Retail Lead conversion. |
