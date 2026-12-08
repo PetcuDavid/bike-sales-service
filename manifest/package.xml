@@ -7,6 +7,9 @@
     <types>
         <members>Lead.Customer_Segment__c</members>
         <members>Lead.Project_Qualified__c</members>
+        <members>Quote.Previous_Quote__c</members>
+        <members>Quote.Superseded__c</members>
+        <members>Quote.Version_Number__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -16,10 +19,12 @@
     <types>
         <members>PersonAccount-Person Account Layout</members>
         <members>Lead-Lead Layout</members>
+        <members>Quote-Quote Layout</members>
         <name>Layout</name>
     </types>
     <types>
         <members>Bike_Sales_Lead_Qualification</members>
+        <members>Bike_Sales_Quote_Versioning</members>
         <name>PermissionSet</name>
     </types>
     <types>
@@ -38,6 +43,7 @@
     <types>
         <members>Lead.Project_Company_By_Segment</members>
         <members>Lead.Project_Require_Qualification</members>
+        <members>Quote.Project_Prevent_Superseded_Acceptance</members>
         <name>ValidationRule</name>
     </types>
     <version>65.0</version>

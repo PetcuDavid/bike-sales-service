@@ -2,11 +2,13 @@
 
 ## Sales and fulfillment
 
-The Fleet slice runs from a converted synthetic Lead to a Business Account, primary Contact, Opportunity and synced draft Quote totaling RON 41,500. A Quote PDF record exists. The Retail slice uses direct Person Account creation and a Retail Opportunity totaling RON 9,250. Quote revisions, outcomes and outreach, and Lead-driven Retail conversion remain upcoming work.
+The initial Fleet demo runs from a converted synthetic Lead to a Business Account, primary Contact, Opportunity and synced draft Quote totaling RON 41,500. A Quote PDF record exists. The initial Retail demo uses a Person Account and a Retail Opportunity totaling RON 9,250. Later Lead conversion evidence is recorded in the [December 8 checkpoint](checkpoints/2026-12-08.md).
 
 Use the dedicated Lightning App and standard Salesforce sales records. Capture an inquiry as a Lead, qualify it, and convert it to the relevant customer records and Opportunity. Business Account plus Contact serves Fleet. Person Account serves Retail. Apply the appropriate price book before adding items. Activate standard prices before segment entries.
 
 Capture customer decisions on Quotes and reflect them in Opportunity stages. Use standard synchronization for one active Quote at a time. Stop sync when retiring a version, preserve its lines, and sync the next version. Verify that edits to the Opportunity affect only the active version. Use explicit quote acceptance as the handoff trigger.
+
+The Quote Versioning section exposes `Version_Number__c`, `Previous_Quote__c` and `Superseded__c`. Sales enters these values manually and selects the predecessor from the same Opportunity. The validation rule `Project_Prevent_Superseded_Acceptance` blocks Accepted status when a numbered quote is marked superseded. David previously verified that creating a Quote from its Opportunity copies products, and that switching sync to V2 preserved V1's products, prices and PDF. Acceptance testing of the new fields and rule, quote outcomes, and outreach remain open under QUO-02 and QUO-03.
 
 Use Flow to validate the acceptance transition and create an Order plus its lines from the accepted Quote. Derive a stable handoff key from the accepted transaction, backed by a unique field where supported. Verify action on replay, concurrent submissions, missing pricing, and line-creation faults. Use a single transaction with rollback or a recoverable, clearly flagged draft path. Choose the simplest verified design. External shipping, invoicing and inventory actions need a confirmed interface. A demo can record a synthetic external reference and delivery evidence in Salesforce.
 

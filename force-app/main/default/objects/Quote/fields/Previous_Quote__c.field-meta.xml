@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Previous_Quote__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Previous Quote</label>
+    <referenceTo>Quote</referenceTo>
+    <relationshipLabel>Subsequent Quote Versions</relationshipLabel>
+    <relationshipName>Subsequent_Quote_Versions</relationshipName>
+    <required>false</required>
+    <type>Lookup</type>
+</CustomField>
