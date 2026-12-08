@@ -21,6 +21,7 @@
     </types>
     <types>
         <members>Bike_Sales_Accepted_Quote_To_Order</members>
+        <members>Bike_Sales_Quote_Initialize_Version</members>
         <name>Flow</name>
     </types>
     <types>
@@ -53,6 +54,7 @@
         <members>Lead.Project_Company_By_Segment</members>
         <members>Lead.Project_Require_Qualification</members>
         <members>Quote.Project_Prevent_Superseded_Acceptance</members>
+        <members>Quote.Project_Require_Quote_Version</members>
         <name>ValidationRule</name>
     </types>
     <version>65.0</version>

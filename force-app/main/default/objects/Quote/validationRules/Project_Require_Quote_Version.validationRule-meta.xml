@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Require_Quote_Version</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Status, "Accepted"),
+    OR(ISBLANK(Version_Number__c), Version_Number__c &lt; 1),
+    OR(
+        AND(
+            NOT(Pricebook2.IsStandard),
+            OR(LOWER(Pricebook2.Name) = "fleet", LOWER(Pricebook2.Name) = "retail")
+        ),
+        AND(
+            NOT(Opportunity.Pricebook2.IsStandard),
+            OR(LOWER(Opportunity.Pricebook2.Name) = "fleet", LOWER(Opportunity.Pricebook2.Name) = "retail")
+        )
+    )
+)</errorConditionFormula>
+    <errorDisplayField>Version_Number__c</errorDisplayField>
+    <errorMessage>Enter a valid Version Number before accepting this quote.</errorMessage>
+</ValidationRule>
