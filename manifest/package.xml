@@ -6,6 +6,7 @@
     </types>
     <types>
         <members>Lead.Customer_Segment__c</members>
+        <members>Lead.Project_Qualified__c</members>
         <name>CustomField</name>
     </types>
     <types>
@@ -14,7 +15,16 @@
     </types>
     <types>
         <members>PersonAccount-Person Account Layout</members>
+        <members>Lead-Lead Layout</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>Bike_Sales_Lead_Qualification</members>
+        <name>PermissionSet</name>
+    </types>
+    <types>
+        <members>Bike_Sales_Intake</members>
+        <name>Queue</name>
     </types>
     <types>
         <members>Account.Business_Account</members>
@@ -27,6 +37,7 @@
     </types>
     <types>
         <members>Lead.Project_Company_By_Segment</members>
+        <members>Lead.Project_Require_Qualification</members>
         <name>ValidationRule</name>
     </types>
     <version>65.0</version>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Project_Require_Qualification</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    IsConverted,
+    OR(ISPICKVAL(Customer_Segment__c, "Fleet"), ISPICKVAL(Customer_Segment__c, "Retail")),
+    NOT(Project_Qualified__c)
+)</errorConditionFormula>
+    <errorMessage>Review and mark this Bike Sales Lead as Qualified for Conversion before converting it.</errorMessage>
+</ValidationRule>
