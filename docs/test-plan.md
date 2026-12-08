@@ -14,3 +14,14 @@ Record scenario, synthetic fixture ID, expected result, observed result and evid
 | Security and record UI | Verify intended app, fields and actions with Sales, Fulfillment and Service access. Confirm unauthorized operations fail, including direct record access, fields and automation entry points. |
 
 Use Flow debug/tests and bulk scenarios for automation. Test Apex where introduced, including callout mocks, faults and permissions as applicable. Test LWC parser, UI states and transport error handling locally and on the relevant record pages. Rehearse both business paths after fixes and before December 16 delivery. The [December 3 proof](roadmap.md#december-2-implementation-checklist) is the preliminary Fleet slice.
+
+## December 8 execution record
+
+| Scope | David's manual evidence | Pending |
+|---|---|---|
+| R1–R2 | Fleet and Retail website intake, routing, qualification, conversion, existing customer reuse and pricing. Automatic Price Book assignment was reported working overall. | Dedicated role access, advanced duplicates, and separate coverage of explicit Price Book preservation and mismatched account segments. |
+| R3–R4 | Quote lines, synchronization, PDF, preserved revision, superseded acceptance guard, first version and missing-version guard. | Romanian outbound communication and complete Opportunity stage mapping. |
+| R5 | Fleet and Retail Orders, edit without duplicate, Denied without Order, and invalid acceptance rejection. The corrected Order Flow was reported working overall. | Fault after Order insertion, rollback confirmation, bulk, concurrent writes and retry. |
+| R6–R9 and cross-cutting | Romanian intake labels and RON totals are evidenced in the sales slice. | Delivery and serials, full service, inventory, communication, and business-user permission tests. |
+
+David acted as an administrator. Invalid input rejection establishes the acceptance guard. Verification of rollback after partial record creation remains pending. [Scenario evidence](checkpoints/2026-12-08.md)

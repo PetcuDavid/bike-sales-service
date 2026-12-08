@@ -33,24 +33,26 @@ The original Endava presentation, Business Case 2 and the general requirements o
 - Quote approvals apply where justified by the original brief. A business approval rule is still open. External stock, shipping and invoicing remain external throughout.
 - The external endpoint is a conditional dependency for INT-05. Its scope and acceptance criteria depend on mentor-provided details.
 
-## December 2 verification
+## December 8 verification
 
-For December 8 R1 and R2 evidence, see the [December 8 checkpoint](checkpoints/2026-12-08.md). David manually verified website intake, queue routing, qualification, native conversion and segment pricing for both Fleet and Retail. Dedicated Sales Rep access and duplicate management remain open.
+See the [December 8 checkpoint](checkpoints/2026-12-08.md) for David's manual results and the [December 2 baseline](checkpoints/2026-12-02.md) for the initial org and catalog evidence.
 
 | Requirement | Verified progress | Remaining acceptance |
 |---|---|---|
-| R1 | Converted Fleet Lead, Business Account, linked primary Contact and Opportunity. A synthetic Person Account with Email exists for Retail. | Qualification criteria and field mappings, duplicate handling, and Retail Lead conversion. |
-| R2 | Eight active products across Bikes, E-Bikes, Parts and Services. Three active books with eight active entries each. Both Opportunities use their respective book and expected prices. | Retest segment pricing with the final conversion paths. |
-| R3 | Draft Quote with matching lines and a generated PDF record. | Verify the Romanian quote template and outbound communication. |
-| R4 | Native sync links the draft Fleet Quote to its Opportunity. | Retained revisions and accepted, declined and revised decisions. |
-| R5–R8 | Orders are available. | Handoff, serialization, Case management and service automation remain implementation work. |
-| R9 | Romanian org locale, Bucharest time zone and the Day 1 quote displayed in RON. The org language is English. | Verify Romanian customer-facing templates and appropriate user-facing settings. |
+| R1 | Both website paths, queue assignment, qualification gates, native conversion and existing-customer reuse verified manually. | Sales Rep access, representative email review and advanced duplicate handling. |
+| R2 | Fleet and Retail product pricing verified. David reported automatic segment Price Book assignment working. | Agree the remaining Opportunity stage exits and verify line stability through all stage outcomes. |
+| R3 | Standard Quotes, copied lines and PDF generation verified. | Romanian quote template and outbound communication. |
+| R4 | Native sync, retained revisions, superseded check, first version initialization and invalid version rejection verified. Accepted and Denied paths exercised. | Agreed Opportunity stage mapping for revised and declined offers. |
+| R5 | Fleet and Retail Draft Orders, replay by editing, Denied and invalid acceptance cases verified. | Controlled post-insert rollback, retry, bulk and concurrent updates. External fulfillment acknowledgment remains planned. |
+| R6 | Delivery and serialized Asset relationships designed. | Capture delivery and register delivered Assets, including partial delivery and replay. |
+| R7–R8 | Service work remains tracked under its existing issues. | Full support and escalation acceptance evidence. |
+| R9 | Romanian website labels, RON pricing and baseline locale recorded. | Romanian outbound templates and business-user settings. |
 
 | Cross-cutting area | Verified progress | Remaining acceptance |
 |---|---|---|
-| Data and record management | Standard object relationships support Fleet conversion and Retail Person Account sales. Both Account record types are active. | Finalize business fields and requiredness, record types by process, and duplicate rules. |
-| Layouts and Lightning pages | Dedicated app and Person Account Layout with Email. Effective layout verified for the connected administrator. | Verify relevant users and pages, related lists, and visual rendering. |
-| Permissions | Business Account is the connected administrator’s default. | Verify intended roles, sharing and business-user permissions. |
-| Customer communication and inventory UI | The Fleet quote has a generated PDF record. | Verify bidirectional communication, mock inventory responses, and their structured LWC display. |
+| Data and record management | Standard relationships and project fields documented. Both Account types are active. | Advanced duplicate handling, delivery evidence and Asset serial uniqueness. |
+| Layouts and Lightning pages | Lead, Account, Quote and Order sales layouts configured. | Verify assignments, related lists and actions for intended users. |
+| Permissions | Project permission sets are implemented and acceptance runs used an administrator. | Verify Sales, Fulfillment and Service access and denials. |
+| Customer communication and inventory UI | Website intake and Quote PDF verified. Email review simulated. | Verify bidirectional communication and structured inventory responses. |
 
 See the [Day 1 checkpoint](checkpoints/2026-12-02.md) for scenario links and remaining verification.

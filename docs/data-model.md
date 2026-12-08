@@ -25,7 +25,7 @@ Use the existing Master Lead record type and both Account record types. Reuse Op
 
 ## DAT-01 design verification
 
-The existing Fleet records support the Lead-to-Quote relationships and RON 41,500 total. The existing Retail Person Account and RON 9,250 Opportunity support the Retail Account, Email and pricing relationships. David subsequently verified native Retail Lead conversion. Reviewed the remaining relationships against the org’s standard field schema and walked a design example from accepted Quote through Order, two serialized deliveries, Case and troubleshooting Task. Order, Asset and Case behavior in this walkthrough is planned. The approval, delivery acknowledgment, service statuses, queue rules and closure evidence remain implementation decisions under their existing issues.
+The December 2 records established the Fleet and Retail relationships. David later verified both conversions and the Quote-to-Order path. The delivery, Asset and Case relationships remain a design walkthrough for the next milestone. Confirm delivery evidence, the source Order Product link and serial uniqueness under AST-01. Approval, service statuses, queue rules and closure evidence remain scoped to their existing issues.
 
 ## Optional compatibility metadata
 
