@@ -55,6 +55,10 @@
         <name>StandardValueSet</name>
     </types>
     <types>
+        <members>Bike_Sales_Inventory_Mock</members>
+        <name>StaticResource</name>
+    </types>
+    <types>
         <members>Opportunity.Project_Price_Book_Segment_Mismatch</members>
         <members>Lead.Project_Company_By_Segment</members>
         <members>Lead.Project_Require_Qualification</members>

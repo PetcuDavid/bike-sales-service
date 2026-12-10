@@ -1,0 +1,22 @@
+[
+  {
+    "sku": "EB-003",
+    "requestedQuantity": 8,
+    "expected": "available"
+  },
+  {
+    "sku": "PT-001",
+    "requestedQuantity": 1,
+    "expected": "out of stock"
+  },
+  {
+    "sku": "PT-002",
+    "requestedQuantity": 3,
+    "expected": "insufficient stock"
+  },
+  {
+    "sku": "UNKNOWN-TEST-SKU",
+    "requestedQuantity": 1,
+    "expected": "unknown SKU"
+  }
+]
