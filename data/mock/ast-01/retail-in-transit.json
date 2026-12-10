@@ -1,0 +1,16 @@
+{
+  "orderReference": "DEMO-RETAIL-001",
+  "shipmentId": "AST-RETAIL-PENDING",
+  "status": "In Transit",
+  "estimatedDeliveryDate": "2026-12-10",
+  "actualDeliveryDate": null,
+  "trackingNumber": "TRACK-AST-RETAIL-PENDING",
+  "items": [
+    {
+      "sku": "EB-003",
+      "quantityOrdered": 1,
+      "quantityDelivered": 0,
+      "serialNumbers": []
+    }
+  ]
+}

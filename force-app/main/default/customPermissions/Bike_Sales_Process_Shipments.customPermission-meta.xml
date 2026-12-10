@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomPermission xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Submit confirmed mock shipments through the Bike Sales fulfillment service.</description>
+    <isLicensed>false</isLicensed>
+    <label>Process Bike Sales Shipments</label>
+</CustomPermission>

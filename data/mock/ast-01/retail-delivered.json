@@ -1,0 +1,18 @@
+{
+  "orderReference": "DEMO-RETAIL-001",
+  "shipmentId": "AST-RETAIL-01",
+  "status": "Delivered",
+  "estimatedDeliveryDate": "2026-12-10",
+  "actualDeliveryDate": "2026-12-10",
+  "trackingNumber": "TRACK-AST-RETAIL-01",
+  "items": [
+    {
+      "sku": "EB-003",
+      "quantityOrdered": 1,
+      "quantityDelivered": 1,
+      "serialNumbers": [
+        "AST-RETAIL-01"
+      ]
+    }
+  ]
+}

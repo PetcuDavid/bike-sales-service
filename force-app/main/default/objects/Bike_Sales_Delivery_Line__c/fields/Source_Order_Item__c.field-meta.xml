@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Source_Order_Item__c</fullName>
+    <deleteConstraint>Restrict</deleteConstraint>
+    <label>Source Order Product</label>
+    <referenceTo>OrderItem</referenceTo>
+    <relationshipLabel>Bike Sales Delivery Lines</relationshipLabel>
+    <relationshipName>Bike_Sales_Delivery_Lines</relationshipName>
+    <required>true</required>
+    <type>Lookup</type>
+</CustomField>
