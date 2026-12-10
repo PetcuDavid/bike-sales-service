@@ -35,6 +35,10 @@
         <name>Layout</name>
     </types>
     <types>
+        <members>bikeInventoryAvailability</members>
+        <name>LightningComponentBundle</name>
+    </types>
+    <types>
         <members>Bike_Sales_Account_Segment</members>
         <members>Bike_Sales_Lead_Qualification</members>
         <members>Bike_Sales_Quote_Versioning</members>

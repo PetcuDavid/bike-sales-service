@@ -1,0 +1,94 @@
+<template>
+    <lightning-card title="Inventory Availability" icon-name="standard:product">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <span class="slds-badge">Mock inventory</span>
+            <template lwc:if={isQuote}>
+                <template lwc:if={quoteLinesLoading}>
+                    <p class="slds-m-top_small" role="status">Loading Quote Line Items…</p>
+                </template>
+                <template lwc:elseif={quoteLinesError}>
+                    <p class="slds-m-top_small slds-text-color_error" role="alert">
+                        Could not load Quote Line Items. Check your access to the Quote, its line items, and Product Code.
+                    </p>
+                </template>
+                <template lwc:elseif={hasQuoteLines}>
+                    <lightning-combobox
+                        label="Quote Line Item"
+                        value={selectedLineId}
+                        options={quoteOptions}
+                        onchange={handleQuoteLineChange}
+                        placeholder="Select a line item"
+                    ></lightning-combobox>
+                    <template lwc:if={hasMoreQuoteLines}>
+                        <p class="slds-m-top_x-small">The picker shows the first 1,999 Quote Line Items.</p>
+                    </template>
+                    <template lwc:if={missingQuoteSku}>
+                        <p class="slds-m-top_x-small slds-text-color_error" role="alert">
+                            Product Code is unavailable for this Quote Line Item.
+                        </p>
+                    </template>
+                </template>
+                <template lwc:else>
+                    <p class="slds-m-top_small">No Quote Line Items are visible.</p>
+                </template>
+            </template>
+            <template lwc:if={showInputs}>
+                <lightning-input
+                    lwc:ref="sku"
+                    type="text"
+                    label="SKU"
+                    value={sku}
+                    read-only={isQuote}
+                    onchange={handleSkuChange}
+                ></lightning-input>
+                <lightning-input
+                    lwc:ref="quantity"
+                    type="number"
+                    label="Requested quantity"
+                    value={requestedQuantity}
+                    min="1"
+                    step="1"
+                    required
+                    disabled={quoteInputDisabled}
+                    onchange={handleQuantityChange}
+                ></lightning-input>
+                <lightning-button
+                    class="slds-m-top_small"
+                    label="Check Inventory"
+                    variant="brand"
+                    disabled={checkDisabled}
+                    onclick={handleCheck}
+                ></lightning-button>
+            </template>
+            <div class="slds-m-top_medium" aria-live="polite">
+                <template lwc:if={result}>
+                    <p class="slds-text-heading_small">{result.label}</p>
+                    <dl class="slds-list_horizontal slds-wrap slds-m-top_x-small">
+                        <dt class="slds-item_label">SKU</dt>
+                        <dd class="slds-item_detail">{result.sku}</dd>
+                        <dt class="slds-item_label">Requested quantity</dt>
+                        <dd class="slds-item_detail">{result.requestedQuantity}</dd>
+                        <template lwc:if={result.observation}>
+                            <dt class="slds-item_label">Available quantity</dt>
+                            <dd class="slds-item_detail">{result.observation.availableQuantity}</dd>
+                            <dt class="slds-item_label">Observed at</dt>
+                            <dd class="slds-item_detail">
+                                <lightning-formatted-date-time
+                                    value={result.observation.observedAt}
+                                    year="numeric"
+                                    month="short"
+                                    day="2-digit"
+                                    hour="2-digit"
+                                    minute="2-digit"
+                                    second="2-digit"
+                                    time-zone="UTC"
+                                    time-zone-name="short"
+                                ></lightning-formatted-date-time>
+                            </dd>
+                        </template>
+                    </dl>
+                </template>
+            </div>
+        </div>
+    </lightning-card>
+</template>
