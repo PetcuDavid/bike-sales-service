@@ -180,6 +180,12 @@
                 <identifier>c_bikeInventoryAvailability</identifier>
             </componentInstance>
         </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>bikeSalesServiceCase</componentName>
+                <identifier>c_bikeSalesServiceCase</identifier>
+            </componentInstance>
+        </itemInstances>
         <mode>Replace</mode>
         <name>sidebar</name>
         <type>Region</type>

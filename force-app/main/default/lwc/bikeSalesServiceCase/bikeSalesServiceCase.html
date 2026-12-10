@@ -1,0 +1,22 @@
+<template>
+    <lightning-card title="Bike Sales Service" icon-name="standard:case">
+        <div class="slds-p-horizontal_medium slds-p-bottom_medium">
+            <lightning-record-edit-form
+                object-api-name={caseObject}
+                record-id={recordId}
+                onsubmit={handleSubmit}
+                onsuccess={handleSuccess}
+                onerror={handleError}
+            >
+                <lightning-messages></lightning-messages>
+                <template for:each={fields} for:item="field">
+                    <lightning-input-field key={field.fieldApiName} field-name={field}></lightning-input-field>
+                </template>
+                <lightning-button type="submit" variant="brand" label="Save Service Case" disabled={saving}></lightning-button>
+                <template lwc:if={saved}>
+                    <p class="slds-m-top_x-small" role="status">Service Case saved.</p>
+                </template>
+            </lightning-record-edit-form>
+        </div>
+    </lightning-card>
+</template>

@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>65.0</apiVersion>
+    <decisions>
+        <name>Check_Route</name>
+        <label>Check Route</label>
+        <locationX>176</locationX>
+        <locationY>328</locationY>
+        <defaultConnectorLabel>Keep Owner</defaultConnectorLabel>
+        <rules>
+            <name>Route_Case</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>ShouldRoute</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <booleanValue>true</booleanValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Assign_Queue</targetReference>
+            </connector>
+            <label>Assign Project Queue</label>
+        </rules>
+    </decisions>
+    <description>Routes explicitly enrolled Bike Sales Cases. Unclassified requests go to triage, and accepted Cases retain their human owner.</description>
+    <formulas>
+        <name>DestinationQueue</name>
+        <dataType>String</dataType>
+        <expression>IF(AND(NOT(ISBLANK(TEXT({!$Record.Bike_Sales_Service_Category__c}))), NOT(ISBLANK({!Find_Intake_Queue.Id}))), {!Find_Intake_Queue.Id}, {!Find_Triage_Queue.Id})</expression>
+    </formulas>
+    <formulas>
+        <name>ShouldRoute</name>
+        <dataType>Boolean</dataType>
+        <expression>AND(
+            NOT(ISBLANK({!DestinationQueue})),
+            {!$Record.OwnerId} &lt;&gt; {!DestinationQueue},
+            OR(
+                ISNEW(),
+                ISCHANGED({!$Record.Bike_Sales_Service_Case__c}),
+                AND(
+                    ISBLANK(TEXT({!$Record__Prior.Bike_Sales_Service_Category__c})),
+                    NOT(ISBLANK(TEXT({!$Record.Bike_Sales_Service_Category__c}))),
+                    {!$Record__Prior.OwnerId} = {!Find_Triage_Queue.Id},
+                    {!$Record.OwnerId} = {!$Record__Prior.OwnerId}
+                )
+            )
+        )</expression>
+    </formulas>
+    <interviewLabel>Bike Sales Route Service Case {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Bike Sales Route Service Case</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordLookups>
+        <name>Find_Intake_Queue</name>
+        <label>Find Intake Queue</label>
+        <locationX>176</locationX>
+        <locationY>112</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Find_Triage_Queue</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Bike_Sales_Service_Intake</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordLookups>
+        <name>Find_Triage_Queue</name>
+        <label>Find Triage Queue</label>
+        <locationX>176</locationX>
+        <locationY>220</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Check_Route</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>DeveloperName</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Bike_Sales_Service_Triage</stringValue>
+            </value>
+        </filters>
+        <filters>
+            <field>Type</field>
+            <operator>EqualTo</operator>
+            <value>
+                <stringValue>Queue</stringValue>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Group</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <recordUpdates>
+        <name>Assign_Queue</name>
+        <label>Assign Case to Project Queue</label>
+        <locationX>176</locationX>
+        <locationY>436</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.Id</elementReference>
+            </value>
+        </filters>
+        <inputAssignments>
+            <field>OwnerId</field>
+            <value>
+                <elementReference>DestinationQueue</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Case</object>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Find_Intake_Queue</targetReference>
+        </connector>
+        <filterFormula>AND(
+            {!$Record.Bike_Sales_Service_Case__c},
+            NOT({!$Record.IsClosed}),
+            OR(
+                ISNEW(),
+                ISCHANGED({!$Record.Bike_Sales_Service_Case__c}),
+                ISCHANGED({!$Record.Bike_Sales_Service_Category__c})
+            )
+        )</filterFormula>
+        <object>Case</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>
