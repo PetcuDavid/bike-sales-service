@@ -39,8 +39,9 @@ Deployment `0Afbm00000rwtSHCAY` succeeded in bike-dev with 14 components and all
 
 | Live synthetic check | Evidence |
 |---|---|
+| Case `00001026` | David linked Retail Asset `AST-RETAIL-01`, completed the related troubleshooting Task, recorded a confirmed **Remote Resolution** with a note, and closed the Case. The note is stored on the Case in `Bike_Sales_Resolution_Notes__c`. |
 | Case `00001027` | Fault routed to **Bike Sales Service Intake** with Asset blank. A related troubleshooting Task was completed. Closing without evidence failed, and confirmed Remote Resolution with notes closed the Case. |
 | Case `00001028` | Unclassified intake routed to **Bike Sales Service Triage** and remains New. |
 | Case `00001029` | The unscoped control kept its original owner. |
 
-Routing Flow `Bike_Sales_Route_Service_Case` is active at v1. David is a member of both project queues and the UI API shows all five Service fields editable for him. No active user was assigned to the existing **Custom: Support Profile** at verification. Verify the intended Service Agent's queue visibility, record access, and walkthrough separately. The shared Standard assignment and escalation rules matched their preflight metadata, and the Case page retained standard Record Detail and **Inventory Availability** under its Desktop and Phone app assignments. Case `00001026` remains **New**, linked to `AST-RETAIL-01`.
+Routing Flow `Bike_Sales_Route_Service_Case` is active at v1. David is a member of both project queues and the UI API shows all five Service fields editable for him. The project permission set grants read and edit access to the resolution notes field. Operators also need record access to the relevant Case. No active user was assigned to the existing **Custom: Support Profile** at verification. Verify the intended Service Agent's queue visibility, record access, and walkthrough separately. The shared Standard assignment and escalation rules matched their preflight metadata, and the Case page retained standard Record Detail and **Inventory Availability** under its Desktop and Phone app assignments.

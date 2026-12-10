@@ -3,8 +3,8 @@
     <actionCalls>
         <name>Register_Shipment</name>
         <label>Register Shipment</label>
-        <locationX>176</locationX>
-        <locationY>220</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <actionName>BikeSalesShipmentService</actionName>
         <actionType>apex</actionType>
         <connector>
@@ -27,18 +27,33 @@
             </value>
         </inputParameters>
         <nameSegment>BikeSalesShipmentService</nameSegment>
+        <offset>0</offset>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </actionCalls>
     <apiVersion>65.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
     <description>Register one confirmed synthetic shipment against a Bike Sales Order.</description>
+    <environments>Default</environments>
     <interviewLabel>Bike Sales Process Shipment {!$Flow.CurrentDateTime}</interviewLabel>
     <label>Bike Sales Process Shipment</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
     <processType>Flow</processType>
     <screens>
         <name>Enter_Shipment</name>
         <label>Enter Shipment</label>
-        <locationX>176</locationX>
-        <locationY>112</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -49,33 +64,26 @@
             <name>Shipment_JSON</name>
             <fieldText>Shipment JSON</fieldText>
             <fieldType>LargeTextArea</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
             <isRequired>true</isRequired>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <nextOrFinishButtonLabel>Process Shipment</nextOrFinishButtonLabel>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <screens>
-        <name>Shipment_Result</name>
-        <label>Shipment Result</label>
-        <locationX>176</locationX>
-        <locationY>328</locationY>
-        <allowBack>false</allowBack>
-        <allowFinish>true</allowFinish>
-        <allowPause>false</allowPause>
-        <fields>
-            <name>Result_Summary</name>
-            <fieldText>&lt;p&gt;{!Register_Shipment.message}&lt;/p&gt;&lt;p&gt;Assets created: {!Register_Shipment.assetsCreated}&lt;/p&gt;&lt;p&gt;Total Assets registered for this shipment: {!Register_Shipment.shipmentAssets}&lt;/p&gt;</fieldText>
-            <fieldType>DisplayText</fieldType>
-        </fields>
-        <showFooter>true</showFooter>
-        <showHeader>true</showHeader>
-    </screens>
-    <screens>
         <name>Processing_Error</name>
         <label>Processing Error</label>
-        <locationX>440</locationX>
-        <locationY>328</locationY>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
         <allowBack>false</allowBack>
         <allowFinish>true</allowFinish>
         <allowPause>false</allowPause>
@@ -83,12 +91,44 @@
             <name>Error_Summary</name>
             <fieldText>&lt;p&gt;Salesforce could not process the shipment. Review the Flow error before retrying.&lt;/p&gt;</fieldText>
             <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <name>Shipment_Result</name>
+        <label>Shipment Result</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <fields>
+            <name>Result_Summary</name>
+            <fieldText>&lt;p&gt;{!Register_Shipment.message}&lt;/p&gt;&lt;p&gt;Assets created: {!Register_Shipment.assetsCreated}&lt;/p&gt;&lt;p&gt;Total Assets registered for this shipment: {!Register_Shipment.shipmentAssets}&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+            <styleProperties>
+                <verticalAlignment>
+                    <stringValue>top</stringValue>
+                </verticalAlignment>
+                <width>
+                    <stringValue>12</stringValue>
+                </width>
+            </styleProperties>
         </fields>
         <showFooter>true</showFooter>
         <showHeader>true</showHeader>
     </screens>
     <start>
-        <locationX>50</locationX>
+        <locationX>0</locationX>
         <locationY>0</locationY>
         <connector>
             <targetReference>Enter_Shipment</targetReference>
