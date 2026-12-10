@@ -1,0 +1,18 @@
+{
+  "orderReference": "DEMO-FLEET-001",
+  "shipmentId": "AST-FLEET-DUP",
+  "status": "Delivered",
+  "estimatedDeliveryDate": "2026-12-10",
+  "actualDeliveryDate": "2026-12-10",
+  "trackingNumber": "TRACK-AST-FLEET-DUP",
+  "items": [
+    {
+      "sku": "EB-003",
+      "quantityOrdered": 8,
+      "quantityDelivered": 1,
+      "serialNumbers": [
+        " ast-retail-01 "
+      ]
+    }
+  ]
+}

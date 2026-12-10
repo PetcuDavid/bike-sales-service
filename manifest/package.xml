@@ -17,7 +17,9 @@
         <name>CustomField</name>
     </types>
     <types>
+        <members>Bike_Sales_Case_Record_Page</members>
         <members>Bike_Sales_Service_UtilityBar</members>
+        <members>Quote_Record_Page</members>
         <name>FlexiPage</name>
     </types>
     <types>
@@ -33,6 +35,10 @@
         <members>Quote-Quote Layout</members>
         <members>Order-Order Layout</members>
         <name>Layout</name>
+    </types>
+    <types>
+        <members>bikeInventoryAvailability</members>
+        <name>LightningComponentBundle</name>
     </types>
     <types>
         <members>Bike_Sales_Account_Segment</members>
@@ -53,6 +59,10 @@
     <types>
         <members>Product2Family</members>
         <name>StandardValueSet</name>
+    </types>
+    <types>
+        <members>Bike_Sales_Inventory_Mock</members>
+        <name>StaticResource</name>
     </types>
     <types>
         <members>Opportunity.Project_Price_Book_Segment_Mismatch</members>

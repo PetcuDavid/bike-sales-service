@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bike_Sales_Service_Require_Closure</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+        OR(Bike_Sales_Service_Case__c, PRIORVALUE(Bike_Sales_Service_Case__c)),
+        ISPICKVAL(Status, "Closed"),
+        OR(
+            AND(ISBLANK(AccountId), ISBLANK(ContactId)),
+            ISBLANK(TEXT(Bike_Sales_Service_Category__c)),
+            ISBLANK(TEXT(Bike_Sales_Service_Outcome__c)),
+            ISBLANK(TRIM(Bike_Sales_Resolution_Notes__c)),
+            NOT(Bike_Sales_Resolution_Confirmed__c)
+        )
+    )</errorConditionFormula>
+    <errorMessage>Before closing a Bike Sales Case, record the Account or Contact, category, resolution outcome and notes, and confirm the resolution.</errorMessage>
+</ValidationRule>

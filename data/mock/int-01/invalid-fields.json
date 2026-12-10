@@ -1,0 +1,26 @@
+[
+  {
+    "case": "missing sku",
+    "response": [{"availableQuantity": 1, "observedAt": "2026-12-10T08:00:00Z"}]
+  },
+  {
+    "case": "missing quantity",
+    "response": [{"sku": "EB-003", "observedAt": "2026-12-10T08:00:00Z"}]
+  },
+  {
+    "case": "string quantity",
+    "response": [{"sku": "EB-003", "availableQuantity": "2", "observedAt": "2026-12-10T08:00:00Z"}]
+  },
+  {
+    "case": "negative quantity",
+    "response": [{"sku": "PT-001", "availableQuantity": -1, "observedAt": "2026-12-10T08:00:00Z"}]
+  },
+  {
+    "case": "fractional quantity",
+    "response": [{"sku": "PT-002", "availableQuantity": 1.5, "observedAt": "2026-12-10T08:00:00Z"}]
+  },
+  {
+    "case": "invalid observation timestamp",
+    "response": [{"sku": "EB-003", "availableQuantity": 1, "observedAt": "2026-02-30T08:00:00Z"}]
+  }
+]

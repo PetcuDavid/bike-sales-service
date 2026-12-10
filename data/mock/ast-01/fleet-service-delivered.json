@@ -1,0 +1,16 @@
+{
+  "orderReference": "DEMO-FLEET-001",
+  "shipmentId": "AST-FLEET-SERVICE",
+  "status": "Delivered",
+  "estimatedDeliveryDate": "2026-12-10",
+  "actualDeliveryDate": "2026-12-11",
+  "trackingNumber": "TRACK-AST-FLEET-SERVICE",
+  "items": [
+    {
+      "sku": "SV-002",
+      "quantityOrdered": 8,
+      "quantityDelivered": 8,
+      "serialNumbers": []
+    }
+  ]
+}

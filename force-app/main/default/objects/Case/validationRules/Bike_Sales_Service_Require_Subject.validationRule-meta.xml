@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Bike_Sales_Service_Require_Subject</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(Bike_Sales_Service_Case__c, ISBLANK(TRIM(Subject)))</errorConditionFormula>
+    <errorDisplayField>Subject</errorDisplayField>
+    <errorMessage>Enter a subject before enrolling a Case in Bike Sales service.</errorMessage>
+</ValidationRule>
